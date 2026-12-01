@@ -1278,7 +1278,7 @@ void Zombie::BungeeLiftTarget()
 	if (aPlant == nullptr)
 		return;
 
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 	for (Zombie* aZombie : mBoard->mZombies)
 	{
 		if (aZombie->mDead)
@@ -2110,7 +2110,7 @@ void Zombie::UpdateZombieGargantuar()
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 		if (aBodyReanim->ShouldTriggerTimedEvent(0.64f))
 		{
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 			if (mMindControlled)  // hypnotized gargantuars smash zombies
 			{
 				Zombie* aZombie = FindZombieTarget();
@@ -2211,7 +2211,7 @@ void Zombie::UpdateZombieGargantuar()
 			aZombieImp->mAltitude = 88.0f;
 			aZombieImp->mRenderOrder = mRenderOrder + 1;
 			aZombieImp->mZombiePhase = ZombiePhase::PHASE_IMP_GETTING_THROWN;
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 			aZombieImp->mScaleZombie = mScaleZombie;
 			aZombieImp->mBodyHealth *= mScaleZombie * mScaleZombie;
 			aZombieImp->mBodyMaxHealth *= mScaleZombie * mScaleZombie;
@@ -2255,7 +2255,7 @@ void Zombie::UpdateZombieGargantuar()
 		return;
 	}
 
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 	bool doSmash = false;
 	if (mMindControlled)
 	{
@@ -2363,7 +2363,7 @@ void Zombie::UpdateZombiePeaHead()
 
 		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
 		float aOriginY = mPosY + aTransform.mTransY + 6.0f - mAltitude;
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)  // hypnotized: fire a friendly pea instead
 		{
 			aOriginX += 90.0f * mScaleZombie;
@@ -2384,7 +2384,7 @@ void Zombie::UpdateZombiePeaHead()
 	}
 }
 
-void Zombie::BurnRow(int theRow)  // only used by the DO_FIX_BUGS jalapeno zombie fix
+void Zombie::BurnRow(int theRow)  // only used by the PVZP_DO_FIX_BUGS jalapeno zombie fix
 {
 	for (Zombie* aZombie : mBoard->mZombies)
 	{
@@ -2426,7 +2426,7 @@ void Zombie::UpdateZombieJalapenoHead()
 		mBoard->DoFwoosh(mRow);
 		mBoard->ShakeBoard(3, -4);
 
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
 			BurnRow(mRow);
@@ -2483,7 +2483,7 @@ void Zombie::UpdateZombieGatlingHead()
 
 		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
 		float aOriginY = mPosY + aTransform.mTransY + 6.0f;
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)  // hypnotized: fire a friendly pea instead
 		{
 			aOriginX += 90.0f * mScaleZombie;
@@ -2534,7 +2534,7 @@ void Zombie::UpdateZombieSquashHead()
 	if (mZombiePhase == ZombiePhase::PHASE_SQUASH_RISING)
 	{
 		int aDestX = mBoard->GridToPixelX(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow);
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
 			Zombie* aZombie = FindZombieTarget();
@@ -2567,7 +2567,7 @@ void Zombie::UpdateZombieSquashHead()
 	{
 		int aPosY = PvzpAnimateCurve(10, 0, mPhaseCounter, -20, 74, PvzpCurves::CURVE_LINEAR);
 		int aDestX = mBoard->GridToPixelX(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow);
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
 			Zombie* aZombie = FindZombieTarget();
@@ -2587,7 +2587,7 @@ void Zombie::UpdateZombieSquashHead()
 
 		if (mPhaseCounter == 2)
 		{
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 			if (mMindControlled)  // hypnotized: squash zombies instead
 			{
 				Rect aAttackRect(aDestX - 73, mPosY + 4, 65, 90);  // rect values not verified, TBD
@@ -5681,7 +5681,7 @@ void Zombie::DrawReanim(Graphics* g, const ZombieDrawPosition& theDrawPos, int t
 	Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 	if (aBodyReanim == nullptr)
 	{
-#ifdef PVZ_DEBUG
+#ifdef PVZP_DEBUG
 		PvzpLogLn("Missing zombie reanimation");
 #endif
 		return;
@@ -6198,7 +6198,7 @@ int Zombie::GetDancerFrame()
 		aFrameLength = 10;
 	}
 
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 	if (mBoard)
 	{
 		return (mBoard->mMainCounter % (aFrameLength * aFramesCount)) / aFrameLength;  // fixes the "maid" cheat
@@ -8880,7 +8880,7 @@ void Zombie::DetachShield()
 		}
 		else if (mShieldType == ShieldType::SHIELDTYPE_LADDER)
 		{
-#ifdef DO_FIX_BUGS
+#ifdef PVZP_DO_FIX_BUGS
 			if (mHasArm)  // fixes lost arms regrowing after a ladder zombie places its ladder
 			{
 				ReanimShowPrefix("Zombie_outerarm", RENDER_GROUP_NORMAL);
@@ -9635,7 +9635,7 @@ int Zombie::GetBobsledPosition()
 
 	PVZP_ASSERT(false);
 
-	unreachable();
+	Sexy::Unreachable();
 }
 
 bool Zombie::IsBobsledTeamWithSled()
