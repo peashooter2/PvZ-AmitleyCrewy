@@ -58,7 +58,7 @@ jobs:
       run: |
         sudo -u builder --preserve-env=CFLAGS,CXXFLAGS,LDFLAGS bash -lc '
           mkdir build
-          cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DPVZP_DO_FIX_BUGS=ON
+          cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DDO_FIX_BUGS=ON
           cmake --build build
 
           mkdir -p dist
@@ -299,7 +299,7 @@ jobs:
       run: |
         cmake -G Ninja -B build \
           -DCMAKE_BUILD_TYPE=Release \
-          -DPVZP_DO_FIX_BUGS=ON \
+          -DDO_FIX_BUGS=ON \
           -DBUILD_STATIC=ON \
           -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++" \
           -DCMAKE_PREFIX_PATH="$HOME/pvz-deps"
@@ -342,7 +342,7 @@ jobs:
       shell: msys2 {0}
       run: |
         mkdir build
-        cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DBUILD_STATIC=ON -DPVZP_DO_FIX_BUGS=ON -DCMAKE_COLOR_DIAGNOSTICS=ON
+        cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DBUILD_STATIC=ON -DDO_FIX_BUGS=ON -DCMAKE_COLOR_DIAGNOSTICS=ON
         cmake --build build
         
         mkdir -p dist
@@ -397,7 +397,7 @@ jobs:
     - name: Compile PvZ-Portable for Windows (MSVC)
       shell: pwsh
       run: |
-        cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DPVZP_DO_FIX_BUGS=ON -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static
+        cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DDO_FIX_BUGS=ON -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static
         cmake --build build
 
         New-Item -ItemType Directory -Force -Path dist | Out-Null
@@ -454,7 +454,7 @@ jobs:
     - name: Compile PvZ-Portable for Windows (MSVC)
       shell: pwsh
       run: |
-        cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DPVZP_DO_FIX_BUGS=ON -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x86-windows-static
+        cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE=Release -DCONSOLE=OFF -DDO_FIX_BUGS=ON -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x86-windows-static
         cmake --build build
 
         New-Item -ItemType Directory -Force -Path dist | Out-Null
@@ -581,7 +581,7 @@ jobs:
   #         source $DEVKITPRO/switchvars.sh
   #         aarch64-none-elf-cmake -G "Unix Makefiles" -S . -B build \
   #           -DCMAKE_BUILD_TYPE=Release \
-  #           -DPVZP_DO_FIX_BUGS=ON \
+  #           -DDO_FIX_BUGS=ON \
   #           -DCMAKE_CXX_FLAGS_RELEASE=-O2 \
   #           -DCMAKE_PREFIX_PATH="$PORTLIBS_PREFIX"
   #         cmake --build build -j$(nproc)
@@ -618,7 +618,7 @@ jobs:
     - name: Build PvZ-Portable
       run: |
         mkdir build
-        cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DPVZP_DO_FIX_BUGS=ON
+        cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DDO_FIX_BUGS=ON
         cmake --build build
 
         mkdir -p dist
@@ -772,7 +772,7 @@ jobs:
           -DCMAKE_SYSTEM_NAME=iOS \
           -DCMAKE_OSX_DEPLOYMENT_TARGET=$IOS_DEPLOY_TARGET \
           -DCMAKE_OSX_ARCHITECTURES=arm64 \
-          -DPVZP_DO_FIX_BUGS=ON \
+          -DDO_FIX_BUGS=ON \
           -DCMAKE_BUILD_TYPE=Release \
           -G Xcode
 
